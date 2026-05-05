@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" styleClass="window" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.bidash.PrimaryController">
+   <children>
+      <SplitPane fx:id="root" dividerPositions="0.3320964749536178" layoutX="7.0" orientation="VERTICAL" prefHeight="400.0" prefWidth="600.0" styleClass="splitPane" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <items>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="121.0" prefWidth="1918.0">
+               <children>
+                  <HBox spacing="20.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="9.0" AnchorPane.topAnchor="0.0">
+                     <children>
+                        <AnchorPane maxWidth="1.7976931348623157E308" prefHeight="344.0" prefWidth="629.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label layoutX="249.0" layoutY="14.0" text="Net Sales" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="30.0" />
+                                 </font>
+                              </Label>
+                              <ButtonBar layoutX="215.0" layoutY="282.0" prefHeight="40.0" prefWidth="144.0" AnchorPane.leftAnchor="215.0" AnchorPane.topAnchor="282.0">
+                                <buttons>
+                                    <Button mnemonicParsing="false" onAction="#updateQuarterlySales" styleClass="Button" text="Quarter" />
+                                    <Button mnemonicParsing="false" onAction="#updateYearlyNetSales" styleClass="Button" text="Year" />
+                                </buttons>
+                              </ButtonBar>
+                              <Label fx:id="netSalesLabel" alignment="CENTER" layoutX="245.0" layoutY="164.0" prefHeight="30.0" prefWidth="120.0" text="Loading" textAlignment="CENTER" textFill="WHITE">
+                                 <font>
+                                    <Font size="33.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="percentageChangeLabel" alignment="CENTER" layoutX="265.0" layoutY="122.0" minHeight="20.0" prefWidth="80.0" text="Loading" textAlignment="CENTER" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="19.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane maxWidth="1.7976931348623157E308" prefHeight="344.0" prefWidth="640.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets left="20.0" right="20.0" />
+                           </padding>
+                           <children>
+                              <Label layoutX="261.0" layoutY="14.0" text="Top Model" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="30.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="topModelLabel" alignment="CENTER" layoutX="278.0" layoutY="148.0" prefHeight="40.0" prefWidth="120.0" text="Loading" textAlignment="CENTER" textFill="WHITE">
+                                 <font>
+                                    <Font size="33.0" />
+                                 </font>
+                              </Label>
+                              <ButtonBar layoutX="230.0" layoutY="276.0" prefHeight="40.0" prefWidth="118.0" AnchorPane.leftAnchor="215.0" AnchorPane.topAnchor="282.0">
+                                 <buttons>
+                                    <Button mnemonicParsing="false" onAction="#updateTopModelQuarterly" styleClass="Button" text="Quarter" />
+                                    <Button mnemonicParsing="false" onAction="#updateTopModelYearly" styleClass="Button" text="Year" />
+                                 </buttons>
+                              </ButtonBar>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane maxWidth="1.7976931348623157E308" prefHeight="344.0" prefWidth="640.0" styleClass="dashboard-card" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets left="20.0" right="20.0" />
+                           </padding>
+                           <children>
+                              <Label layoutX="239.0" layoutY="14.0" text="Top Region" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="30.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="topRegionLabel" alignment="CENTER" layoutX="262.0" layoutY="148.0" prefHeight="40.0" prefWidth="120.0" text="Loading" textAlignment="CENTER" textFill="WHITE">
+                                 <font>
+                                    <Font size="33.0" />
+                                 </font>
+                              </Label>
+                              <ButtonBar layoutX="229.0" layoutY="282.0" prefHeight="40.0" prefWidth="144.0" AnchorPane.leftAnchor="215.0" AnchorPane.topAnchor="282.0">
+                                 <buttons>
+                                    <Button mnemonicParsing="false" onAction="#updateTopRegionQuarter" styleClass="Button" text="Quarter" />
+                                    <Button mnemonicParsing="false" onAction="#updateTopRegionYearly" styleClass="Button" text="Year" />
+                                 </buttons>
+                              </ButtonBar>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </HBox>
+               </children>
+            </AnchorPane>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+               <children>
+                  <TableView fx:id="salesTable" layoutX="1508.0" layoutY="56.0" prefHeight="603.0" prefWidth="375.0" styleClass="salesTable" AnchorPane.leftAnchor="1508.0" AnchorPane.rightAnchor="35.0">
+                    <columns>
+                      <TableColumn fx:id="colModel" prefWidth="75.0" text="Model" />
+                      <TableColumn fx:id="colQuantity" prefWidth="75.0" text="Quantity" />
+                        <TableColumn fx:id="colRegion" prefWidth="75.0" text="Region" />
+                        <TableColumn fx:id="colYear" prefWidth="75.0" text="Year" />
+                        <TableColumn fx:id="colQuarter" prefWidth="75.0" text="Quarter" />
+                    </columns>
+                  </TableView>
+                  <LineChart fx:id="projectionGraph" animated="false" layoutX="731.0" layoutY="63.0" prefHeight="389.0" prefWidth="593.0">
+                    <xAxis>
+                      <CategoryAxis side="BOTTOM" tickLabelRotation="90.0" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis side="LEFT" />
+                    </yAxis>
+                  </LineChart>
+                  <Button fx:id="refreshBtn" layoutX="1846.0" layoutY="699.0" mnemonicParsing="false" onAction="#refresh" prefHeight="31.0" prefWidth="75.0" text="Refresh" AnchorPane.leftAnchor="1846.0" AnchorPane.rightAnchor="-3.0" />
+                  <Label layoutX="1652.0" layoutY="10.0" text="Sale Data" AnchorPane.leftAnchor="1652.0" AnchorPane.rightAnchor="179.0">
+                     <font>
+                        <Font size="21.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="976.0" layoutY="10.0" text="Projections">
+                     <font>
+                        <Font size="21.0" />
+                     </font>
+                  </Label>
+                  <BarChart fx:id="salesBarChart" animated="false" layoutX="23.0" layoutY="41.0" prefHeight="289.0" prefWidth="483.0" title="Sales by region">
+                    <xAxis>
+                      <CategoryAxis animated="false" side="BOTTOM" tickLabelRotation="45.0" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis animated="false" side="LEFT" tickUnit="0.0" upperBound="0.0" />
+                    </yAxis>
+                  </BarChart>
+                  <TextField fx:id="textYearInput" layoutX="517.0" layoutY="80.0" prefHeight="25.0" prefWidth="80.0" text="All time" />
+                  <Button layoutX="516.0" layoutY="115.0" mnemonicParsing="false" onAction="#updateBarChartButton" text="Update year" />
+                  <TextField fx:id="inputQuarterPeriod" layoutX="981.0" layoutY="508.0" prefHeight="28.0" prefWidth="137.0" text="Loading" />
+                  <TextField fx:id="inputQuarterlyChange" layoutX="766.0" layoutY="508.0" prefHeight="28.0" prefWidth="180.0" text="Loading" />
+                  <Label layoutX="981.0" layoutY="464.0" text="Period of quarters:" />
+                  <Label layoutX="766.0" layoutY="464.0" prefHeight="17.0" prefWidth="163.0" text="Percentage quaterly increase:" />
+                  <Button fx:id="updateProjectionButton" layoutX="766.0" layoutY="554.0" mnemonicParsing="false" onAction="#updateProjectionGraph" text="Update proejction" />
+                  <PieChart fx:id="modelSalesPie" layoutX="23.0" layoutY="344.0" prefHeight="355.0" prefWidth="501.0" />
+                  <Label layoutX="516.0" layoutY="63.0" prefHeight="17.0" prefWidth="163.0" text="Sales year:" />
+                  <ComboBox fx:id="regionalPieCombo" layoutX="516.0" layoutY="425.0" onAction="#updatePieChart" prefWidth="150.0" promptText="All regions" />
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+      <Label fx:id="loadingLabel" alignment="CENTER" layoutX="600.0" layoutY="400.0" prefHeight="142.0" prefWidth="700.0" text="Loading..." AnchorPane.leftAnchor="600.0" AnchorPane.rightAnchor="620.0">
+         <font>
+            <Font name="System Bold" size="31.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
